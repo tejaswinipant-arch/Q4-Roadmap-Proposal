@@ -11,8 +11,8 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f0ee; colo
 .page { max-width: 840px; margin: 0 auto; padding: 0 1.25rem 4rem; }
 .nav { background: #1A3C5E; padding: 0.5rem 1.25rem; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; position: sticky; top: 0; z-index: 100; margin: 0 -1.25rem 1.25rem; width: calc(100% + 2.5rem); }
 .nav-lbl { font-size: 10px; color: rgba(255,255,255,0.4); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-right: 2px; }
-.nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); white-space: nowrap; }
-.nav a:hover { background: rgba(255,255,255,0.15); }
+.nav button { color: rgba(255,255,255,0.8); background: none; border: 1px solid rgba(255,255,255,0.2); font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 20px; white-space: nowrap; cursor: pointer; font-family: inherit; }
+.nav button:hover { background: rgba(255,255,255,0.15); }
 .hdr { background: #1A3C5E; color: #fff; padding: 1.4rem 1.6rem 1.2rem; border-radius: 10px; margin-bottom: 1rem; }
 .hdr .eye { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .5; margin-bottom: .25rem; }
 .hdr h1 { font-size: 19px; font-weight: 600; }
@@ -106,6 +106,14 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f0ee; colo
 .score.hi { color: #A32D2D; }
 .score.md { color: #633806; }
 .score.ok { color: #27500A; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; margin-bottom: 1rem; border-bottom: 2px solid #1A3C5E; }
+.tab-btn { background: none; border: none; padding: 8px 18px; font-size: 13px; font-weight: 600; color: #777; cursor: pointer; font-family: inherit; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color 0.15s; }
+.tab-btn:hover { color: #1A3C5E; }
+.tab-btn.active { color: #1A3C5E; border-bottom-color: #1A3C5E; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 </style>
 </head>
 <body>
@@ -113,16 +121,15 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f0ee; colo
 
 <div class="nav">
   <span class="nav-lbl">Jump to</span>
-  <a href="#s-top3">Top 3</a>
-  <a href="#s-firm">Firm Adds</a>
-  <a href="#s-cond">Conditional</a>
-  <a href="#s-queue">Queued</a>
-  <a href="#s-backlog">Q4 Backlog</a>
-  <a href="#s-carry">Q3 Carry</a>
-  <a href="#s-vep">VEP Blocked</a>
-  <a href="#s-remove">Removals</a>
-  <a href="#s-regions">Regions</a>
-  <a href="#s-owners">Owners</a>
+  <button onclick="document.getElementById('s-top3').scrollIntoView({behavior:'smooth'})">Top 3</button>
+  <button onclick="document.getElementById('s-firm').scrollIntoView({behavior:'smooth'})">Firm Adds</button>
+  <button onclick="document.getElementById('s-cond').scrollIntoView({behavior:'smooth'})">Conditional</button>
+  <button onclick="document.getElementById('s-queue').scrollIntoView({behavior:'smooth'})">Queued</button>
+  <button onclick="document.getElementById('s-backlog').scrollIntoView({behavior:'smooth'})">Q4 Backlog</button>
+  <button onclick="document.getElementById('s-vep').scrollIntoView({behavior:'smooth'})">VEP Blocked</button>
+  <button onclick="document.getElementById('s-remove').scrollIntoView({behavior:'smooth'})">Removals</button>
+  <button onclick="document.getElementById('s-regions').scrollIntoView({behavior:'smooth'})">Regions</button>
+  <button onclick="document.getElementById('s-owners').scrollIntoView({behavior:'smooth'})">Owners</button>
 </div>
 
 <div class="hdr">
@@ -136,6 +143,14 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f0ee; colo
   <div class="stat"><div class="stat-n">5</div><div class="stat-l">Q4 Backlog proposals</div></div>
   <div class="stat"><div class="stat-n">14</div><div class="stat-l">Q3 Carry items</div></div>
 </div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('proposal', this)">Q4 Roadmap Proposal</button>
+  <button class="tab-btn" onclick="switchTab('carry', this)">Q3 Carry Forward</button>
+</div>
+
+<div class="tab-panel active" id="tab-proposal">
+
 
 <!-- TOP 3 -->
 <div class="section" id="s-top3">
@@ -320,12 +335,151 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f0ee; colo
 </details>
 </div>
 
-<!-- Q3 CARRY FORWARD -->
+
+<!-- VEP BLOCKED -->
+<div class="section" id="s-vep">
+<details open>
+<summary><span class="step-pill pill-red">VEP Blocked</span><span class="sec-title">Engineering dependencies — assign or close</span><span class="sec-count">4 items</span></summary>
+<div class="sec-body">
+<p class="sec-sub">All four items are blocked on VEP engineering. Two have no driver. None can progress without a decision on this call.</p>
+<div class="card vep">
+  <div class="card-top"><span class="cid">#32</span><div class="cbody"><div class="cname red">Meet Now Live AO</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-high">High</span><span class="b b-cal">CA/L leads</span></div></div></div>
+  <div class="driver">Driver: <span>Elise Hoernke</span></div>
+  <div class="dec danger"><strong>Decision:</strong> Active push to include INTL in US design, or monitoring only? Set a close-out date if unconfirmed.</div>
+</div>
+
+<div class="card vep">
+  <div class="card-top"><span class="cid">#35</span><div class="cbody"><div class="cname red">Contact Expert Button Enhancement</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-high">High</span><span class="b b-cal">CA/L leads</span></div></div></div>
+  <div class="driver">Driver: <span>Elise Hoernke</span></div>
+  <div class="dec info"><strong>Decision:</strong> Q4 = VEP backlog entry only. Confirm entry is logged — no build commitment.</div>
+</div>
+
+<div class="card vep">
+  <div class="card-top"><span class="cid">#36</span><div class="cbody"><div class="cname red">Trackable Courtesy Calls + Dashboard</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-nodrv">No driver</span><span class="b b-med">Med</span></div></div></div>
+  <div class="driver">Driver: <span>Unassigned</span></div>
+  <div class="dec danger"><strong>Decision:</strong> JIRA VEPCS-19286 open. Assign a named INTL driver on this call, or defer to FY27 and close out of Q4.</div>
+</div>
+
+<div class="card vep">
+  <div class="card-top"><span class="cid">#37</span><div class="cbody"><div class="cname red">Enable Experts to Reschedule Directly</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-nodrv">No driver</span><span class="b b-high">High</span></div></div></div>
+  <div class="driver">Driver: <span>Unassigned — AD driver needed</span></div>
+  <div class="dec danger"><strong>Decision:</strong> Assign AD driver for Q4 scoping, or defer to FY27 and remove from tracking.</div>
+</div>
+</div>
+</details>
+</div>
+
+<!-- REMOVALS -->
+<div class="section" id="s-remove">
+<details open>
+<summary><span class="step-pill pill-red">Remove</span><span class="sec-title">Proposed for removal</span><span class="sec-count">2 items</span></summary>
+<div class="sec-body">
+<p class="sec-sub">Confirm removal and agree tracking handoff on this call.</p>
+
+<div class="card removed">
+  <div class="card-top"><span class="cid">#13</span><div class="cbody"><div class="cname">APAC AO Sales Offer</div><div class="tags"><span class="b b-remove">Remove — already completed</span><span class="b b-low">Low</span></div></div><div class="cright"><span class="csize">Not sized</span></div></div>
+  <div class="dec danger"><strong>Decision:</strong> Confirm removal. Agree how APAC AO motion is tracked going forward.</div>
+</div>
+
+<div class="card removed">
+  <div class="card-top"><span class="cid">#44</span><div class="cbody"><div class="cname">Support-to-AO Referral</div><div class="tags"><span class="b b-remove">Remove — club with CHS Phase 2</span><span class="b b-low">Low</span></div></div><div class="cright"><span class="csize">$57K</span></div></div>
+  <div class="dec danger"><strong>Decision:</strong> Confirm removal. Confirm tracked under CHS Phase 2 and captured in WBR metrics.</div>
+</div>
+
+</div>
+</details>
+</div>
+
+<!-- REGIONS -->
+<div class="section" id="s-regions">
+<details open>
+<summary><span class="step-pill pill-blue">Regions</span><span class="sec-title">Who is leading where</span></summary>
+<div class="sec-body">
+<p class="sec-sub">Items grouped by status within each region.</p>
+<div class="reg-grid">
+
+  <div class="reg-col">
+    <div class="reg-hdr emea">EMEA</div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Top 3 / Firm</div>
+    <div class="reg-item"><span class="reg-name">#2 Incident-Triggered Conversion</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
+    <div class="reg-item"><span class="reg-name">#11 AO Value Enhancement</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
+    <div class="reg-item"><span class="reg-name">#25 Expert Impact on Activations</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
+    <div class="reg-item"><span class="reg-name">#39 Low Usage CTA (combined)</span><span class="b b-combine" style="font-size:9px;flex-shrink:0">Combined</span></div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Conditional</div>
+    <div class="reg-item"><span class="reg-name">#3 AO Recently-Saved (TBC)</span><span class="b b-change" style="font-size:9px;flex-shrink:0">TBC</span></div>
+    <div class="reg-item"><span class="reg-name">#8 GTKMF AO Testing</span><span class="b b-cond" style="font-size:9px;flex-shrink:0">Cond.</span></div>
+    <div class="reg-item"><span class="reg-name">#9 AO Expert Support Queries</span><span class="b b-cond" style="font-size:9px;flex-shrink:0">Cond.</span></div>
+    <div class="reg-item"><span class="reg-name">#12 AO SER Program</span><span class="b b-cond" style="font-size:9px;flex-shrink:0">Cond.</span></div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Discovery / Backlog</div>
+    <div class="reg-item"><span class="reg-name">#20 Expert Gamification</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
+    <div class="reg-item"><span class="reg-name">#43 Upgraded Customers >90d</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
+    <div class="reg-item"><span class="reg-name">#7 NTTF Discovery</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
+    <div class="reg-item"><span class="reg-name">#19 Abandoners vs QRS</span><span class="b b-scrappy" style="font-size:9px;flex-shrink:0">Scrappy</span></div>
+    <div class="reg-item"><span class="reg-name">#21 Best Offer Discovery</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Queued</div>
+    <div class="reg-item"><span class="reg-name">#5 Pushing AO Support Calls</span><span class="b b-queue" style="font-size:9px;flex-shrink:0">Queued</span></div>
+  </div>
+
+  <div class="reg-col">
+    <div class="reg-hdr cal">CA/L</div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Top 3 / Firm</div>
+    <div class="reg-item"><span class="reg-name">#23 QBO to MC Leadpass</span><span class="b b-top3" style="font-size:9px;flex-shrink:0">Top 3</span></div>
+    <div class="reg-item"><span class="reg-name">#41 CTA to Saves (combined)</span><span class="b b-combine" style="font-size:9px;flex-shrink:0">Combined</span></div>
+    <div class="reg-item"><span class="reg-name">#6 GTKM Messaging</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
+    <div class="reg-item"><span class="reg-name">#24 Builder Track Demand Gen</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Queued</div>
+    <div class="reg-item"><span class="reg-name">#1 DA Prompts AO — CA</span><span class="b b-queue" style="font-size:9px;flex-shrink:0">Queued</span></div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">VEP Blocked</div>
+    <div class="reg-item vep-row"><span class="reg-name">#32 Meet Now Live AO</span><span class="b b-vep" style="font-size:9px;flex-shrink:0">VEP · Elise</span></div>
+    <div class="reg-item vep-row"><span class="reg-name">#35 Contact Expert Button</span><span class="b b-vep" style="font-size:9px;flex-shrink:0">VEP · Elise</span></div>
+  </div>
+
+  <div class="reg-col">
+    <div class="reg-hdr apac">APAC</div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Firm</div>
+    <div class="reg-item"><span class="reg-name">#16 Non-Tier 1 Cancel Flow</span><span class="b b-promo" style="font-size:9px;flex-shrink:0">Firm ↑</span></div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:5px 10px 2px;background:#f8f8f6;border-top:1px solid #ebebea;">Backlog / In motion</div>
+    <div class="reg-item"><span class="reg-name">#14 AU FTU Series (tracking)</span><span class="b b-live" style="font-size:9px;flex-shrink:0">Live</span></div>
+    <div class="reg-item"><span class="reg-name">#15 Post-Cancel Outbound</span><span class="b b-change" style="font-size:9px;flex-shrink:0">TBC</span></div>
+    <div class="reg-item"><span class="reg-name">#19 Abandoners fast-follow</span><span class="b b-scrappy" style="font-size:9px;flex-shrink:0">FF</span></div>
+  </div>
+
+</div>
+</div>
+</details>
+</div>
+
+<!-- OWNERS -->
+<div class="section" id="s-owners">
+<details open>
+<summary><span class="step-pill pill-blue">Owners</span><span class="sec-title">Load and capacity</span></summary>
+<div class="sec-body">
+<p class="sec-sub">Weighted score: H=5, M=3, L=1. Scores will need a review as several items are discovery only and carry lower active lift than the effort rating suggests.</p>
+<table class="own-table">
+  <thead><tr><th style="width:90px">Owner</th><th>Driving</th><th style="width:70px">Score</th></tr></thead>
+  <tbody>
+    <tr><td><div class="own-n">Isabel</div><div class="own-r">EMEA</div></td><td><div class="own-i">Firm: #25 · Cond: #12 · Discovery: #43, #7(H), #21(H), #20 · Scrappy: #19 · Q3: #45</div><div class="bar-wrap"><div class="bar" style="width:100%;background:#A32D2D"></div></div></td><td><span class="score hi">26+ ⚠</span></td></tr>
+    <tr><td><div class="own-n">Georgie</div><div class="own-r">EMEA</div></td><td><div class="own-i">Firm: #11 · Cond: #8, #9 · Combined: #39 · Q3: #30, #33</div><div class="bar-wrap"><div class="bar" style="width:65%;background:#2E6DA4"></div></div></td><td><span class="score md">16</span></td></tr>
+    <tr><td><div class="own-n">Elise</div><div class="own-r">CA/L</div></td><td><div class="own-i">Firm: #25 (co?) · Queue: #1 · VEP: #32(H), #35(H entry) · Q3: #31</div><div class="bar-wrap"><div class="bar" style="width:54%;background:#27500A"></div></div></td><td><span class="score ok">14</span></td></tr>
+    <tr><td><div class="own-n">Greg</div><div class="own-r">CA/L</div></td><td><div class="own-i">Combined: #41 design lead · Q3: #26, #27</div><div class="bar-wrap"><div class="bar" style="width:50%;background:#633806"></div></div></td><td><span class="score ok">13</span></td></tr>
+    <tr><td><div class="own-n">Pav</div><div class="own-r">CA/L</div></td><td><div class="own-i">Firm: #6, #24 · Q3: #29</div><div class="bar-wrap"><div class="bar" style="width:35%;background:#27500A"></div></div></td><td><span class="score ok">9</span></td></tr>
+    <tr><td><div class="own-n">Loulou</div><div class="own-r">APAC</div></td><td><div class="own-i">Firm: #16 (with Daniel) · Backlog: #14 tracking, #15 (TBC)</div><div class="bar-wrap"><div class="bar" style="width:38%;background:#854F0B"></div></div></td><td><span class="score ok">10</span></td></tr>
+    <tr><td><div class="own-n">Duncan</div><div class="own-r">EMEA</div></td><td><div class="own-i">Firm: #2 (with Shamsul) · TBC: #3</div><div class="bar-wrap"><div class="bar" style="width:20%;background:#2E6DA4"></div></div></td><td><span class="score ok">3-6</span></td></tr>
+    <tr><td><div class="own-n">Daniel</div><div class="own-r">APAC</div></td><td><div class="own-i">Co-driver: #16 (Loulou leads)</div><div class="bar-wrap"><div class="bar" style="width:12%;background:#854F0B"></div></div></td><td><span class="score ok">5</span></td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+</div>
+
+</div>
+
+<div class="tab-panel" id="tab-carry">
 <div class="section" id="s-carry">
 <details open>
 <summary><span class="step-pill pill-blue">Q3 Carry</span><span class="sec-title">In-flight items rolling into Q4</span><span class="sec-count">10 active items</span></summary>
 <div class="sec-body">
-<p class="sec-sub">Committed items carrying into Q4. VEP Blocked items are in a separate section below.</p>
+<p class="sec-sub">Committed items carrying into Q4. Risks flagged inline.</p>
 
 <div class="grp">Active — in progress</div>
 
@@ -389,132 +543,20 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f0ee; colo
   <div class="dec info"><strong>Risk:</strong> Upsell revenue at risk — migration currently QBST only. Scope needs confirming.</div>
 </div>
 
-</div>
+
 </details>
 </div>
-
-<!-- VEP BLOCKED -->
-<div class="section" id="s-vep">
-<details open>
-<summary><span class="step-pill pill-red">VEP Blocked</span><span class="sec-title">Engineering dependencies — assign or close</span><span class="sec-count">4 items</span></summary>
-<div class="sec-body">
-<p class="sec-sub">All four items are blocked on VEP engineering. Two have no driver. None can progress without a decision on this call.</p>
-<div class="card vep">
-  <div class="card-top"><span class="cid">#32</span><div class="cbody"><div class="cname red">Meet Now Live AO</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-high">High</span><span class="b b-cal">CA/L leads</span></div></div></div>
-  <div class="driver">Driver: <span>Elise Hoernke</span></div>
-  <div class="dec danger"><strong>Decision:</strong> Active push to include INTL in US design, or monitoring only? Set a close-out date if unconfirmed.</div>
 </div>
 
-<div class="card vep">
-  <div class="card-top"><span class="cid">#35</span><div class="cbody"><div class="cname red">Contact Expert Button Enhancement</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-high">High</span><span class="b b-cal">CA/L leads</span></div></div></div>
-  <div class="driver">Driver: <span>Elise Hoernke</span></div>
-  <div class="dec info"><strong>Decision:</strong> Q4 = VEP backlog entry only. Confirm entry is logged — no build commitment.</div>
-</div>
-
-<div class="card vep">
-  <div class="card-top"><span class="cid">#36</span><div class="cbody"><div class="cname red">Trackable Courtesy Calls + Dashboard</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-nodrv">No driver</span><span class="b b-med">Med</span></div></div></div>
-  <div class="driver">Driver: <span>Unassigned</span></div>
-  <div class="dec danger"><strong>Decision:</strong> JIRA VEPCS-19286 open. Assign a named INTL driver on this call, or defer to FY27 and close out of Q4.</div>
-</div>
-
-<div class="card vep">
-  <div class="card-top"><span class="cid">#37</span><div class="cbody"><div class="cname red">Enable Experts to Reschedule Directly</div><div class="tags"><span class="b b-vep">VEP Blocked</span><span class="b b-nodrv">No driver</span><span class="b b-high">High</span></div></div></div>
-  <div class="driver">Driver: <span>Unassigned — AD driver needed</span></div>
-  <div class="dec danger"><strong>Decision:</strong> Assign AD driver for Q4 scoping, or defer to FY27 and remove from tracking.</div>
-</div>
-</div>
-</details>
-</div>
-
-<!-- REMOVALS -->
-<div class="section" id="s-remove">
-<details open>
-<summary><span class="step-pill pill-red">Remove</span><span class="sec-title">Proposed for removal</span><span class="sec-count">2 items</span></summary>
-<div class="sec-body">
-<p class="sec-sub">Confirm removal and agree tracking handoff on this call.</p>
-
-<div class="card removed">
-  <div class="card-top"><span class="cid">#13</span><div class="cbody"><div class="cname">APAC AO Sales Offer</div><div class="tags"><span class="b b-remove">Remove — already completed</span><span class="b b-low">Low</span></div></div><div class="cright"><span class="csize">Not sized</span></div></div>
-  <div class="dec danger"><strong>Decision:</strong> Confirm removal. Agree how APAC AO motion is tracked going forward.</div>
-</div>
-
-<div class="card removed">
-  <div class="card-top"><span class="cid">#44</span><div class="cbody"><div class="cname">Support-to-AO Referral</div><div class="tags"><span class="b b-remove">Remove — club with CHS Phase 2</span><span class="b b-low">Low</span></div></div><div class="cright"><span class="csize">$57K</span></div></div>
-  <div class="dec danger"><strong>Decision:</strong> Confirm removal. Confirm tracked under CHS Phase 2 and captured in WBR metrics.</div>
-</div>
-
-</div>
-</details>
-</div>
-
-<!-- REGIONS -->
-<div class="section" id="s-regions">
-<details open>
-<summary><span class="step-pill pill-blue">Regions</span><span class="sec-title">Who is leading where</span></summary>
-<div class="sec-body">
-<p class="sec-sub">EMEA carries the heaviest load. CA/L includes two VEP Blocked items assigned to Elise.</p>
-<div class="reg-grid">
-  <div class="reg-col">
-    <div class="reg-hdr emea">EMEA</div>
-    <div class="reg-item"><span class="reg-name">#2 Incident-Triggered Conversion</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
-    <div class="reg-item"><span class="reg-name">#3 AO Recently-Saved (TBC)</span><span class="b b-change" style="font-size:9px;flex-shrink:0">TBC</span></div>
-    <div class="reg-item"><span class="reg-name">#8 GTKMF AO Testing</span><span class="b b-cond" style="font-size:9px;flex-shrink:0">Cond.</span></div>
-    <div class="reg-item"><span class="reg-name">#9 AO Expert Support Queries</span><span class="b b-cond" style="font-size:9px;flex-shrink:0">Cond.</span></div>
-    <div class="reg-item"><span class="reg-name">#11 AO Value Enhancement</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
-    <div class="reg-item"><span class="reg-name">#12 AO SER Program (TBC)</span><span class="b b-cond" style="font-size:9px;flex-shrink:0">Cond.</span></div>
-    <div class="reg-item"><span class="reg-name">#20 Expert Gamification</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
-    <div class="reg-item"><span class="reg-name">#25 Expert Impact on Activations</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
-    <div class="reg-item"><span class="reg-name">#39 Low Usage CTA (combined)</span><span class="b b-combine" style="font-size:9px;flex-shrink:0">Combined</span></div>
-    <div class="reg-item"><span class="reg-name">#43 Upgraded Customers &gt;90d</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
-    <div class="reg-item"><span class="reg-name">#5 Pushing AO Support Calls</span><span class="b b-queue" style="font-size:9px;flex-shrink:0">Queued</span></div>
-    <div class="reg-item"><span class="reg-name">#7 NTTF Discovery</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
-    <div class="reg-item"><span class="reg-name">#19 Abandoners vs QRS</span><span class="b b-scrappy" style="font-size:9px;flex-shrink:0">Scrappy</span></div>
-    <div class="reg-item"><span class="reg-name">#21 Best Offer Discovery</span><span class="b b-disc" style="font-size:9px;flex-shrink:0">Disc</span></div>
-  </div>
-  <div class="reg-col">
-    <div class="reg-hdr cal">CA/L</div>
-    <div class="reg-item"><span class="reg-name">#23 QBO to MC Leadpass</span><span class="b b-top3" style="font-size:9px;flex-shrink:0">Top 3</span></div>
-    <div class="reg-item"><span class="reg-name">#41 CTA to Saves (combined)</span><span class="b b-combine" style="font-size:9px;flex-shrink:0">Combined</span></div>
-    <div class="reg-item"><span class="reg-name">#6 GTKM Messaging</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
-    <div class="reg-item"><span class="reg-name">#24 Builder Track Demand Gen</span><span class="b b-firm" style="font-size:9px;flex-shrink:0">Firm</span></div>
-    <div class="reg-item"><span class="reg-name">#1 DA Prompts AO — CA</span><span class="b b-queue" style="font-size:9px;flex-shrink:0">Queued</span></div>
-    <div class="reg-item vep-row"><span class="reg-name">#32 Meet Now Live AO</span><span class="b b-vep" style="font-size:9px;flex-shrink:0">VEP · Elise</span></div>
-    <div class="reg-item vep-row"><span class="reg-name">#35 Contact Expert Button</span><span class="b b-vep" style="font-size:9px;flex-shrink:0">VEP · Elise</span></div>
-  </div>
-  <div class="reg-col">
-    <div class="reg-hdr apac">APAC</div>
-    <div class="reg-item"><span class="reg-name">#16 Non-Tier 1 Cancel Flow</span><span class="b b-promo" style="font-size:9px;flex-shrink:0">Promoted</span></div>
-    <div class="reg-item"><span class="reg-name">#14 AU FTU Series (tracking)</span><span class="b b-live" style="font-size:9px;flex-shrink:0">Live</span></div>
-    <div class="reg-item"><span class="reg-name">#15 Post-Cancel Outbound (TBC)</span><span class="b b-change" style="font-size:9px;flex-shrink:0">TBC</span></div>
-    <div class="reg-item"><span class="reg-name">#19 Abandoners APAC fast-follow</span><span class="b b-scrappy" style="font-size:9px;flex-shrink:0">FF</span></div>
-  </div>
-</div>
-</div>
-</details>
-</div>
-
-<!-- OWNERS -->
-<div class="section" id="s-owners">
-<details open>
-<summary><span class="step-pill pill-blue">Owners</span><span class="sec-title">Load and capacity</span></summary>
-<div class="sec-body">
-<p class="sec-sub">Weighted score: H=5, M=3, L=1. Isabel is the critical capacity risk.</p>
-<table class="own-table">
-  <thead><tr><th style="width:90px">Owner</th><th>Driving</th><th style="width:70px">Score</th></tr></thead>
-  <tbody>
-    <tr><td><div class="own-n">Isabel</div><div class="own-r">EMEA</div></td><td><div class="own-i">Firm: #25 · Cond: #12 · Discovery: #43, #7(H), #21(H), #20 · Scrappy: #19 · Q3: #45</div><div class="bar-wrap"><div class="bar" style="width:100%;background:#A32D2D"></div></div></td><td><span class="score hi">26+ ⚠</span></td></tr>
-    <tr><td><div class="own-n">Georgie</div><div class="own-r">EMEA</div></td><td><div class="own-i">Firm: #11 · Cond: #8, #9 · Combined: #39 · Q3: #30, #33</div><div class="bar-wrap"><div class="bar" style="width:65%;background:#2E6DA4"></div></div></td><td><span class="score md">16</span></td></tr>
-    <tr><td><div class="own-n">Elise</div><div class="own-r">CA/L</div></td><td><div class="own-i">Firm: #25 (co?) · Queue: #1 · VEP: #32(H), #35(H entry) · Q3: #31</div><div class="bar-wrap"><div class="bar" style="width:54%;background:#27500A"></div></div></td><td><span class="score ok">14</span></td></tr>
-    <tr><td><div class="own-n">Greg</div><div class="own-r">CA/L</div></td><td><div class="own-i">Combined: #41 design lead · Q3: #26, #27</div><div class="bar-wrap"><div class="bar" style="width:50%;background:#633806"></div></div></td><td><span class="score ok">13</span></td></tr>
-    <tr><td><div class="own-n">Pav</div><div class="own-r">CA/L</div></td><td><div class="own-i">Firm: #6, #24 · Q3: #29</div><div class="bar-wrap"><div class="bar" style="width:35%;background:#27500A"></div></div></td><td><span class="score ok">9</span></td></tr>
-    <tr><td><div class="own-n">Loulou</div><div class="own-r">APAC</div></td><td><div class="own-i">Firm: #16 (with Daniel) · Backlog: #14 tracking, #15 (TBC)</div><div class="bar-wrap"><div class="bar" style="width:38%;background:#854F0B"></div></div></td><td><span class="score ok">10</span></td></tr>
-    <tr><td><div class="own-n">Duncan</div><div class="own-r">EMEA</div></td><td><div class="own-i">Firm: #2 (with Shamsul) · TBC: #3</div><div class="bar-wrap"><div class="bar" style="width:20%;background:#2E6DA4"></div></div></td><td><span class="score ok">3-6</span></td></tr>
-    <tr><td><div class="own-n">Daniel</div><div class="own-r">APAC</div></td><td><div class="own-i">Co-driver: #16 (Loulou leads)</div><div class="bar-wrap"><div class="bar" style="width:12%;background:#854F0B"></div></div></td><td><span class="score ok">5</span></td></tr>
-  </tbody>
-</table>
-</div>
-</details>
-</div>
+<script>
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
 
 <div style="font-size:11px;color:#bbb;text-align:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e0e0de;">CS INTL · Q4 FY26 Roadmap Proposal · 23 April 2026</div>
 </div>
