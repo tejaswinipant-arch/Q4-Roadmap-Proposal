@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS INTL · Q4 FY26 · Roadmap Proposal</title>
+<style>
+  :root {
+    --navy: #1A3C5E;
+    --blue: #2E6DA4;
+    --blue-light: #E6F1FB;
+    --blue-mid: #B5D4F4;
+    --green-light: #EAF3DE;
+    --green-mid: #C0DD97;
+    --green-dark: #27500A;
+    --amber-light: #FAEEDA;
+    --amber-dark: #633806;
+    --red-light: #FCEBEB;
+    --red-dark: #A32D2D;
+    --purple-light: #EEEDFE;
+    --purple-dark: #3C3489;
+    --gray-light: #F1EFE8;
+    --gray-dark: #444441;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --text: #1a1a1a;
+    --text-mid: #444;
+    --text-muted: #777;
+    --border: #e0e0e0;
+    --surface: #f8f8f6;
+    --white: #ffffff;
+    font-size: 15px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── Layout ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; overflow-x: hidden; box-sizing: border-box; }
+
+  /* ── Header ── */
+  .page-header {
+    background: var(--navy);
+    color: white;
+    padding: 1.75rem 2rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    margin-top: 1.5rem;
+  }
+  .page-header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 0.4rem;
+  }
+  .page-header h1 { font-size: 22px; font-weight: 600; margin-bottom: 0.25rem; }
+  .page-header .subtitle { font-size: 13px; opacity: 0.7; }
+
+  /* ── Stats row ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .stat-n { font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .stat-l { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 2.5rem; box-sizing: border-box; width: 100%; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--navy);
+  }
+  .step-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .section-title { font-size: 16px; font-weight: 600; color: var(--navy); }
+  .section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1rem; }
+
+  /* ── Group label ── */
+  .group-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-id {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    min-width: 32px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .card-body { flex: 1; min-width: 0; }
+  .card-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+  .card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .card-sizing { font-size: 13px; font-weight: 600; color: var(--text-mid); }
+  .card-note {
+    font-size: 12px;
+    color: var(--text-mid);
+    margin-top: 7px;
+    line-height: 1.5;
+    padding-left: 0;
+    box-sizing: border-box;
+  }
+
+  /* ── Decision notes ── */
+  .decision {
+    margin-top: 7px;
+    margin-left: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 7px 11px;
+    border-radius: 0 8px 8px 0;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .decision strong { font-weight: 600; }
+  .decision.warn  { background: #FFFBEA; border-left: 3px solid #F59E0B; color: #78350F; }
+  .decision.info  { background: #EFF6FF; border-left: 3px solid #3B82F6; color: #1E40AF; }
+  .decision.danger{ background: #FEF2F2; border-left: 3px solid #EF4444; color: #7F1D1D; }
+  .decision.success{background: #F0FDF4; border-left: 3px solid #22C55E; color: #14532D; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    line-height: 1.6;
+  }
+  .b-firm    { background: var(--teal-light); color: var(--teal-dark); }
+  .b-top3    { background: var(--purple-light); color: var(--purple-dark); }
+  .b-disc    { background: var(--gray-light); color: var(--gray-dark); }
+  .b-scrappy { background: var(--blue-light); color: #0C447C; }
+  .b-remove  { background: var(--red-light); color: var(--red-dark); }
+  .b-combine { background: #CECBF6; color: var(--purple-dark); }
+  .b-change  { background: var(--amber-light); color: var(--amber-dark); }
+  .b-vep     { background: var(--red-light); color: var(--red-dark); }
+  .b-live    { background: #DCFCE7; color: #14532D; }
+  .b-high    { background: var(--red-light); color: var(--red-dark); }
+  .b-med     { background: var(--amber-light); color: var(--amber-dark); }
+  .b-low     { background: var(--green-light); color: var(--green-dark); }
+  .b-emea    { background: var(--blue-light); color: #0C447C; }
+  .b-cal     { background: var(--green-light); color: var(--green-dark); }
+  .b-apac    { background: var(--amber-light); color: var(--amber-dark); }
+  .b-queued  { background: var(--gray-light); color: var(--gray-dark); }
+
+  /* ── Region grid ── */
+  .reg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 0.5rem;
+  }
+  .reg-col {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .reg-hdr {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .reg-hdr.emea { background: var(--blue-light); color: #0C447C; }
+  .reg-hdr.cal  { background: var(--green-light); color: var(--green-dark); }
+  .reg-hdr.apac { background: var(--amber-light); color: var(--amber-dark); }
+  .reg-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    gap: 6px;
+  }
+  .reg-item-name { color: var(--text); flex: 1; }
+  .reg-count { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+  /* ── Owner table ── */
+  .owner-table { width: 100%; border-collapse: collapse; }
+  .owner-table th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 6px 10px;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+  }
+  .owner-table td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    font-size: 13px;
+  }
+  .owner-table tr:last-child td { border-bottom: none; }
+  .owner-name { font-weight: 600; white-space: nowrap; }
+  .owner-items { color: var(--text-mid); font-size: 12px; line-height: 1.5; }
+  .load-bar-wrap { width: 100%; height: 5px; background: var(--border); border-radius: 3px; margin-top: 4px; }
+  .load-bar { height: 100%; border-radius: 3px; }
+  .score { font-weight: 700; white-space: nowrap; text-align: right; }
+  .score.high { color: var(--red-dark); }
+  .score.med  { color: var(--amber-dark); }
+  .score.ok   { color: var(--green-dark); }
+
+  /* ── VEP section ── */
+  .vep-card {
+    background: var(--white);
+    border: 1px solid #FCA5A5;
+    border-left: 4px solid var(--red-dark);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem 0.9rem 0.9rem;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+  }
+  .vep-card .card-name { color: var(--red-dark); }
+
+  /* ── Footer note ── */
+  .footnote {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+
+  /* ── Nav ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 -1.5rem 2rem -1.5rem;
+    width: calc(100% + 3rem);
+    box-sizing: border-box;
+  }
+  .nav-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .nav a:hover { background: rgba(255,255,255,0.15); }
+  .b-confirm { background: #FFFBEA; color: #78350F; }
+  .b-driver { background: #1A3C5E; color: #fff; font-size:10px; }
+  .driver-pill { display: inline-flex; align-items: center; gap: 5px; background: #1A3C5E; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-top: 6px; }
+  .driver-pill .confirm-tag { background: rgba(255,255,255,0.2); border-radius: 10px; padding: 1px 6px; font-size: 10px; font-weight: 500; }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 1rem; }
+    .card, .reg-col, .owner-table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+<div class="nav">
+  <span class="nav-label">Jump to</span>
+  <a href="#step1">1. Adding</a>
+  <a href="#step2">2. Doing differently</a>
+  <a href="#step3">3. VEP Blocked</a>
+  <a href="#step4">4. Removals</a>
+  <a href="#step5">5. Regions</a>
+  <a href="#step6">6. Owners</a>
+</div>
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="eyebrow">CS INTL · Q4 FY26</div>
+    <h1>Roadmap Proposal — Leadership Review</h1>
+    <div class="subtitle">For discussion · 23 April 2026</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-n">13</div>
+      <div class="stat-l">Items confirmed Firm Add</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">5</div>
+      <div class="stat-l">Scope changes or decisions needed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">4</div>
+      <div class="stat-l">VEP Blocked — need drivers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">2</div>
+      <div class="stat-l">Items proposed for removal</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- STEP 1 -->
+  <div class="section" id="step1">
+    <div class="section-header">
+      <span class="step-badge">Step 1</span>
+      <span class="section-title">What we are adding</span>
+    </div>
+    <p class="section-sub">Confirmed Firm Adds. No further debate needed — focus the call on locking drivers and regions.</p>
+
+    <div class="group-label">Top 3 — non-negotiable</div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#23</span>
+        <div class="card-body">
+          <div class="card-name">QBO to MC Leadpass</div>
+          <div class="card-meta">
+            <span class="badge b-top3">Top 3</span>
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-cal">CA/L leads</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <span class="card-sizing">$315K</span>
+        </div>
+      </div>
+      <div class="card-note"><strong>Driver: Elise (CA lead).</strong> Isabel is UK collaborator for scripting, CRM setup and SER alignment.<div class="driver-pill">Proposed driver: Elise Hoernke <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Elise as named driver. (2) Confirm Isabel's UK collaborator scope is ring-fenced given her existing load. (3) Confirm CRM tracking and QBO CS &harr; MC CS coordination ownership before launch.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#39+41</span>
+        <div class="card-body">
+          <div class="card-name">Low Usage CTA + CTA to Saves — combined</div>
+          <div class="card-meta">
+            <span class="badge b-top3">Top 3</span>
+            <span class="badge b-combine">Combined</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-cal">CA/L leads</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <span class="card-sizing">$654K</span>
+        </div>
+      </div>
+      <div class="card-note">Proposed to combine into one unified low-usage CTA test. Greg recommended as design lead.<div class="driver-pill">Proposed driver: Greg Jones <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decision needed:</strong> Confirm Greg as driver and agree single programme structure before roadmap locks.</div>
+    </div>
+
+    <div class="group-label">Firm Adds — confirmed</div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#2</span>
+        <div class="card-body">
+          <div class="card-name">Incident-Triggered Conversion</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$215K</span></div>
+      </div>
+      <div class="card-note"><strong>Drivers: Duncan (UK Saves routing) + Shamsul (CA INV closed loop).</strong><div class="driver-pill">Proposed drivers: Duncan Waugh + Shamsul <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Duncan and Shamsul as named co-drivers. (2) Confirm whether UK and CA run as a combined programme or separate tracked items — must be agreed before Thursday. (3) Duncan's P0 live commitments (Discount Rolloffs, CSM health checks) cap his Q4 bandwidth — confirm he has headroom.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#6</span>
+        <div class="card-body">
+          <div class="card-name">GTKM Intent-Based Messaging</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-cal">CA/L leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$300K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Pav (CA lead).</strong> CA leads design and power analysis. UK (Georgie/Isabel) and AU (Loulou) fast-follow once CA template confirmed.<div class="driver-pill">Proposed driver: Pavithra Bhaskaran <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Pav as named driver. (2) 8 variants across 2 placements — confirm power analysis is completed before launch, not after. (3) Confirm UK/AU fast-follow owners and sequencing.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#11</span>
+        <div class="card-body">
+          <div class="card-name">AO Value Enhancement — UK</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-low">Low effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$100K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Georgie.</strong> UK only. Direct extension of Q3 AO imagery and homepage copy work.<div class="driver-pill">Proposed driver: Georgie Lowe <span class="confirm-tag">confirmed</span></div></div>
+      <div class="decision info"><strong>Decisions needed:</strong> (1) Confirm Georgie as driver. (2) Acknowledge Georgie's flag that testable surfaces are constrained (OINP emails untracked, web roadmap locked, IPD attribution issues from Q3) — size expectation accordingly, this is a moderate improvement not a step-change.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#24</span>
+        <div class="card-body">
+          <div class="card-name">Builder Track Demand Gen</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-cal">CA/L leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$22K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Pav.</strong> Demand-gen companion to Builder Track Onboarding (#29). Must not launch before onboarding is ready to receive leads.<div class="driver-pill">Proposed driver: Pavithra Bhaskaran <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Pav as driver. (2) Sizing of $22K is flagged as light — get workings from Pav/Isabel before locking. (3) Confirm Phase 2 Onboarding launch date so demand-gen timing can be sequenced correctly.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#25</span>
+        <div class="card-body">
+          <div class="card-name">Expert Impact on Activations</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-low">Low effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$294K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Isabel (UK playbook).</strong> CA: Greg applies to CA expert cohort. AU: Ljubica applies to AU expert cohort. Low lift for CA/AU once UK playbook is complete.<div class="driver-pill">Proposed driver: Isabel Hart <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Isabel as driver — noting her overall load is the highest on the team. (2) CB raised: is this a continuation of CHS? Confirm scope boundary with CHS Phase 2 to avoid double-counting. (3) Confirm Jason's AO call quality dashboard work is scoped within this workstream.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#8</span>
+        <div class="card-body">
+          <div class="card-name">GTKMF AO Testing — UK</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-change">&#8593; Promoted from Conditional</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$94K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Georgie.</strong> Working with Gbemi (CX). Georgie flagged this could run as an INTL test rather than UK-only, and raised potential to combine with Pav's GTKM work (#6).<div class="driver-pill">Proposed driver: Georgie Lowe <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Georgie as driver. (2) UK-only or expand to INTL? (3) Combine with #6 or run separately? Scope must be agreed before roadmap locks.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#9</span>
+        <div class="card-body">
+          <div class="card-name">AO Expert Support Queries — UK</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-change">&#8593; Promoted from Conditional</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$174K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Georgie.</strong> UK only. Georgie has flagged this as straightforward and wants it included — AD already aware.<div class="driver-pill">Proposed driver: Georgie Lowe <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Georgie as driver. (2) Confirm tNPS and outcome metrics are defined before launch — cannot go live without them.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#16</span>
+        <div class="card-body">
+          <div class="card-name">Non-Tier 1 Markets New Cancel Flow (Philippines / RoW)</div>
+          <div class="card-meta">
+            <span class="badge b-firm">Firm Add</span>
+            <span class="badge b-change">&#8593; Promoted from Conditional</span>
+            <span class="badge b-high">High effort</span>
+            <span class="badge b-apac">APAC leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$88K</span></div>
+      </div>
+      <div class="card-note"><strong>Drivers: Loulou / Daniel / Shashank (Intl Retention Team).</strong> PRD already ready. Baseline is 1-click cancel — any positive friction intervention is a quick win. AD capacity confirmed.<div class="driver-pill">Lead driver: Loulou Fortunato <span class="confirm-tag">confirm on call</span></div></div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Loulou as lead driver. (2) Confirm E2E testing on ROA cancel flow passes before launch — this is the only gate. (3) Confirm Shubham / Intl Retention Team commitment.</div>
+    </div>
+
+    <div class="group-label">From Backlog — confirmed in scope for Q4</div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#19</span>
+        <div class="card-body">
+          <div class="card-name">Abandoners vs QRS in SER</div>
+          <div class="card-meta">
+            <span class="badge b-scrappy">Scrappy Launch</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">Not sized</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Isabel.</strong> Sam committed on attribution build. Payment Abandoner already showing +0.55pp lift at 90-92% Bayesian confidence.</div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Isabel as driver — this adds to her already highest load on the team. (2) Confirm Sam's attribution build is formally committed and timeline is locked. (3) Confirm this is a scrappy launch and not a full build — scope boundary matters for capacity.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#7</span>
+        <div class="card-body">
+          <div class="card-name">NTTF Advanced Upgrades — Third-Party App Intervention</div>
+          <div class="card-meta">
+            <span class="badge b-disc">Discovery / Prep only</span>
+            <span class="badge b-high">High effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">~$245K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Isabel.</strong> Q4 = scoping and discovery only. High data engineering dependency (CRM, app integration, subscription tier data).</div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Isabel as driver — this is High effort on top of her full Q4 load. (2) Confirm Q4 scope is discovery only, no build. (3) Explicitly confirm this is protected capacity, not additive. If Isabel's load is already at ceiling, this must displace something else.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#21</span>
+        <div class="card-body">
+          <div class="card-name">Launch 'Best Offer' in SER — Fast Follow US</div>
+          <div class="card-meta">
+            <span class="badge b-disc">Discovery / Prep only</span>
+            <span class="badge b-high">High effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">~$335K</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Isabel.</strong> VEP dependency not cleared. US methodology sharing and INTL-specific offer configuration both outstanding.</div>
+      <div class="decision danger"><strong>Decisions needed:</strong> (1) Confirm Isabel as driver — third High-effort item assigned to her. (2) Confirm VEP dependency path and whether INTL can even proceed without US clearing it. (3) Same capacity question as #7 — if Isabel is at ceiling, which item displaces?</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#14</span>
+        <div class="card-body">
+          <div class="card-name">Revamp AU FTU Series (Email / IPD)</div>
+          <div class="card-meta">
+            <span class="badge b-live">Already live in AU</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-apac">APAC leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">Not sized</span></div>
+      </div>
+      <div class="card-note"><strong>Driver: Loulou.</strong> Going live in AU Wk39 regardless of roadmap decision.</div>
+      <div class="decision success"><strong>Decision needed:</strong> Add to roadmap for tracking and reporting only — no additional build required. Confirm reporting is captured in WBR/AO metrics from Wk39.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- STEP 2 -->
+  <div class="section" id="step2">
+    <div class="section-header">
+      <span class="step-badge">Step 2</span>
+      <span class="section-title">What we are doing differently</span>
+    </div>
+    <p class="section-sub">Scope changes, open decisions, and items needing explicit confirmation before the plan locks.</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#3</span>
+        <div class="card-body">
+          <div class="card-name">AO for Recently-Saved Customers — UK</div>
+          <div class="card-meta">
+            <span class="badge b-change">Scope change</span>
+            <span class="badge b-low">Low effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$109K</span></div>
+      </div>
+      <div class="card-note"><strong>Proposed drivers: Duncan + Georgie.</strong> OICU engineering workaround exists for booking outside 90 days.</div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) In or out? CB is asking to defer until more impact data is available. DW and Georgie want it in. Leadership call to make. (2) If in — reframe as Experiment not Go-Do. (3) If in — confirm whether Duncan or Georgie is the named lead, not both. (4) Confirm sizing is UK-only (original calc included CA which inflates the number).</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#43</span>
+        <div class="card-body">
+          <div class="card-name">AO for Upgraded Customers &gt;90d</div>
+          <div class="card-meta">
+            <span class="badge b-disc">Discovery only</span>
+            <span class="badge b-low">Low effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$101K</span></div>
+      </div>
+      <div class="card-note"><strong>Proposed driver: Georgie.</strong> Discovery and business case prep only. Working with Abi (MSE) on eligibility doc.</div>
+      <div class="decision info"><strong>Decisions needed:</strong> (1) Confirm scope change: was Go-Do, now Discovery/Prep only. Q4 = business case + scoping, FY27 = build. (2) Confirm Georgie as driver. (3) Georgie flags concern about adhoc Calendly targeting being too manual &#8212; confirm this is not part of Q4 scope. (4) Confirm MSE (Abi) is aligned as co-owner of the business case.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#12</span>
+        <div class="card-body">
+          <div class="card-name">AO SER Program — UK</div>
+          <div class="card-meta">
+            <span class="badge b-change">Buy-in needed</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$80K</span></div>
+      </div>
+      <div class="card-note"><strong>Proposed driver: Isabel.</strong> Payroll-specific scope only — Payments is not a paid attachment and must be excluded from sizing.</div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm Assisted Delivery buy-in on this call — cannot proceed without it. (2) Answer CB's question: can this run as BAU via AD instead of a tracked G&R initiative? (3) Isabel's 3-SKU Payroll model is delayed to May/June — confirm whether this compresses her Q4 SER capacity or not. (4) Confirm scope is Payroll-only; Payments must be excluded.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#20</span>
+        <div class="card-body">
+          <div class="card-name">Expert Gamification — UK</div>
+          <div class="card-meta">
+            <span class="badge b-disc">Q4 Discovery only</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-emea">EMEA leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$335K</span></div>
+      </div>
+      <div class="card-note"><strong>Proposed driver: Isabel.</strong> EMEA pilot only in Q4 — do not commit to INTL scale. CB flagged large potential sizing ($335K) as reason to start discovery now.</div>
+      <div class="decision info"><strong>Decisions needed:</strong> (1) Confirm Isabel as driver. (2) Confirm this is protected capacity — not additive to her existing Q4 load. If it is additive, something must move. (3) Confirm Q4 scope is discovery only — EMEA pilot, no INTL scale commitment. (4) Confirm FY27 build decision is contingent on positive discovery signal.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#15</span>
+        <div class="card-body">
+          <div class="card-name">Post-Cancellation Outbound Support Motion — APAC</div>
+          <div class="card-meta">
+            <span class="badge b-change">Clarification needed</span>
+            <span class="badge b-med">Med effort</span>
+            <span class="badge b-apac">APAC leads</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">~$100K</span></div>
+      </div>
+      <div class="card-note"><strong>Proposed driver: Loulou.</strong> AU Data team providing target list. ~380 saves/yr, ~$100K retained annually.</div>
+      <div class="decision warn"><strong>Decisions needed:</strong> (1) Confirm CS vs Sales ownership — this is the only blocker. DW says it's CS-led but not formally agreed. (2) Once confirmed as CS-owned, confirm Loulou as driver and include. (3) Confirm reporting requirements for WBR so saves are tracked correctly.</div>
+    </div>
+
+
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="section" id="step4">
+    <div class="section-header">
+      <span class="step-badge">Step 4</span>
+      <span class="section-title">Items proposed for removal</span>
+    </div>
+    <p class="section-sub">Two items G&amp;R proposes to remove from the Q4 roadmap entirely. Both need a confirmation decision and a tracking handoff.</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#13</span>
+        <div class="card-body">
+          <div class="card-name">APAC AO Sales Offer</div>
+          <div class="card-meta">
+            <span class="badge b-remove">Remove — already completed</span>
+            <span class="badge b-low">Low effort</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">Not sized</span></div>
+      </div>
+      <div class="card-note">No driver required — initiative already completed.</div>
+      <div class="decision danger"><strong>Decisions needed:</strong> (1) Confirm removal from Q4 roadmap. (2) Confirm how ongoing APAC AO motion is tracked going forward — BAU under Loulou, or does it need separate reporting visibility?</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-id">#44</span>
+        <div class="card-body">
+          <div class="card-name">Support-to-AO Referral</div>
+          <div class="card-meta">
+            <span class="badge b-remove">Remove — club with CHS Phase 2</span>
+            <span class="badge b-low">Low effort</span>
+          </div>
+        </div>
+        <div class="card-right"><span class="card-sizing">$57K</span></div>
+      </div>
+      <div class="card-note">Currently assigned to Mohammed Sheraze. $57K sizing would be absorbed into CHS Phase 2.</div>
+      <div class="decision danger"><strong>Decisions needed:</strong> (1) Confirm removal as standalone item. (2) Confirm it is formally absorbed into CHS Phase 2 — Greg to confirm. (3) Confirm that reporting requirements (WBR/Activation metrics) are captured within CHS Phase 2 tracking, not lost.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  </div>
+
+
+  <!-- STEP 3 -->
+  <div class="section" id="step3">
+    <div class="section-header">
+      <span class="step-badge">Step 3</span>
+      <span class="section-title">VEP Blocked — drivers needed now</span>
+    </div>
+    <p class="section-sub">Four Q3 Carry items blocked on VEP engineering. Two have no driver assigned. None can progress without a decision on this call — assign or formally close.</p>
+
+    <div class="vep-card">
+      <div class="card-top">
+        <span class="card-id">#75</span>
+        <div class="card-body">
+          <div class="card-name">Meet Now Live AO</div>
+          <div class="card-meta">
+            <span class="badge b-vep">VEP Blocked</span>
+            <span class="badge b-high">High effort</span>
+            <span class="badge b-cal">CA/L leads</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Driver: Elise.</strong> US working through design. Elise actively working to get INTL included in scope.</div>
+      <div class="decision danger"><strong>Decisions needed:</strong> (1) Confirm Elise as driver. (2) Define Q4 scope — is INTL actively pushing to be included in US design, or monitoring only? (3) Set a date by which INTL inclusion must be confirmed, otherwise close out of Q4.</div>
+    </div>
+
+    <div class="vep-card">
+      <div class="card-top">
+        <span class="card-id">CE</span>
+        <div class="card-body">
+          <div class="card-name">Contact Expert Button Enhancement</div>
+          <div class="card-meta">
+            <span class="badge b-vep">VEP Blocked</span>
+            <span class="badge b-high">High effort</span>
+            <span class="badge b-cal">CA/L leads</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Driver: Elise.</strong> Business case already submitted. Q4 action is VEP backlog entry only — no build or launch this quarter.</div>
+      <div class="decision info"><strong>Decisions needed:</strong> (1) Confirm Elise as driver for VEP follow-up. (2) Confirm VEP backlog entry has been logged and acknowledged. (3) No further Q4 commitment beyond entry — confirm this is understood.</div>
+    </div>
+
+    <div class="vep-card">
+      <div class="card-top">
+        <span class="card-id">—</span>
+        <div class="card-body">
+          <div class="card-name">Trackable Courtesy Calls + Dashboard</div>
+          <div class="card-meta">
+            <span class="badge b-vep">VEP Blocked</span>
+            <span class="badge b-remove">No driver assigned</span>
+            <span class="badge b-med">Med effort</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-note">No driver currently assigned. JIRA VEPCS-19286 is open. Requires SFDC + VEP CS ENG build.</div>
+      <div class="decision danger"><strong>Decisions needed:</strong> (1) Assign a named INTL PM/driver on this call — this item cannot move without one. (2) If no driver is available, formally defer to FY27 and close out of Q4 tracking. Leaving it TBC creates phantom capacity at every subsequent review.</div>
+    </div>
+
+    <div class="vep-card">
+      <div class="card-top">
+        <span class="card-id">—</span>
+        <div class="card-body">
+          <div class="card-name">Enable Experts to Reschedule Directly</div>
+          <div class="card-meta">
+            <span class="badge b-vep">VEP Blocked</span>
+            <span class="badge b-remove">No driver assigned</span>
+            <span class="badge b-high">High effort</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-note">No driver currently assigned. Not present in US market. Full cross-market alignment required before any development can begin.</div>
+      <div class="decision danger"><strong>Decisions needed:</strong> (1) Assign an AD driver for Q4 scoping on this call. (2) If no driver is available, formally defer to FY27 and remove from Q4 tracking. (3) If scoping proceeds, confirm cross-market alignment plan and which regions are in scope.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- STEP 5 -->
+  <div class="section" id="step5">
+    <div class="section-header">
+      <span class="step-badge">Step 5</span>
+      <span class="section-title">Regions driving</span>
+    </div>
+    <p class="section-sub">EMEA is carrying the heaviest item count. CA/L includes two VEP Blocked items assigned to Elise.</p>
+
+    <div class="reg-grid">
+
+      <div class="reg-col">
+        <div class="reg-hdr emea">EMEA — 13 items</div>
+        <div class="reg-item"><span class="reg-item-name">#2 Incident-Triggered Conversion</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#3 AO Recently-Saved (if in)</span><span class="badge b-change" style="font-size:9px;">TBC</span></div>
+        <div class="reg-item"><span class="reg-item-name">#8 GTKMF AO Testing</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#9 AO Expert Support Queries</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#11 AO Value Enhancement</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#12 AO SER Program (if buy-in)</span><span class="badge b-change" style="font-size:9px;">TBC</span></div>
+        <div class="reg-item"><span class="reg-item-name">#20 Expert Gamification</span><span class="badge b-disc" style="font-size:9px;">Disc</span></div>
+        <div class="reg-item"><span class="reg-item-name">#25 Expert Impact on Activations</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#39 Low Usage CTA (combined)</span><span class="badge b-combine" style="font-size:9px;">Combined</span></div>
+        <div class="reg-item"><span class="reg-item-name">#43 Upgraded Customers &gt;90d</span><span class="badge b-disc" style="font-size:9px;">Disc</span></div>
+        <div class="reg-item"><span class="reg-item-name">#7 NTTF Discovery</span><span class="badge b-disc" style="font-size:9px;">Disc</span></div>
+        <div class="reg-item"><span class="reg-item-name">#19 Abandoners vs QRS</span><span class="badge b-scrappy" style="font-size:9px;">Scrappy</span></div>
+        <div class="reg-item"><span class="reg-item-name">#21 Best Offer Discovery</span><span class="badge b-disc" style="font-size:9px;">Disc</span></div>
+      </div>
+
+      <div class="reg-col">
+        <div class="reg-hdr cal">CA/L — 6 items</div>
+        <div class="reg-item"><span class="reg-item-name">#23 QBO to MC Leadpass</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#41 CTA to Saves (combined)</span><span class="badge b-combine" style="font-size:9px;">Combined</span></div>
+        <div class="reg-item"><span class="reg-item-name">#6 GTKM Intent-Based Messaging</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#24 Builder Track Demand Gen</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item" style="background:#FEF2F2;"><span class="reg-item-name" style="color:#7F1D1D;">#75 Meet Now Live AO</span><span class="badge b-vep" style="font-size:9px;">VEP Blocked · Elise</span></div>
+        <div class="reg-item" style="background:#FEF2F2;"><span class="reg-item-name" style="color:#7F1D1D;">CE Contact Expert Button</span><span class="badge b-vep" style="font-size:9px;">VEP Blocked · Elise</span></div>
+      </div>
+
+      <div class="reg-col">
+        <div class="reg-hdr apac">APAC — 4 items</div>
+        <div class="reg-item"><span class="reg-item-name">#16 Non-Tier 1 Cancel Flow</span><span class="badge b-firm" style="font-size:9px;">Firm</span></div>
+        <div class="reg-item"><span class="reg-item-name">#14 AU FTU Series (tracking)</span><span class="badge b-live" style="font-size:9px;">Live</span></div>
+        <div class="reg-item"><span class="reg-item-name">#15 Post-Cancel Outbound (if CS)</span><span class="badge b-change" style="font-size:9px;">TBC</span></div>
+        <div class="reg-item"><span class="reg-item-name">#19 Abandoners (APAC fast-follow)</span><span class="badge b-scrappy" style="font-size:9px;">FF</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- STEP 6 -->
+  <div class="section" id="step6">
+    <div class="section-header">
+      <span class="step-badge">Step 6</span>
+      <span class="section-title">Owners and load</span>
+    </div>
+    <p class="section-sub">Weighted score: H=×5, M=×3, L=×1. Isabel is the critical capacity risk — three High-effort items on top of confirmed Firm Adds. This needs to be named explicitly before the plan locks.</p>
+
+    <table class="owner-table">
+      <thead>
+        <tr>
+          <th style="width:90px;">Owner</th>
+          <th>Driving</th>
+          <th style="width:110px;">Weighted score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="owner-name">Isabel</span><br><span style="font-size:11px;color:#777;">EMEA</span></td>
+          <td>
+            <div class="owner-items">Firm: #25 Expert Impact · Scrappy: #19 Abandoners · Discovery: #7 NTTF (H), #21 Best Offer (H), #20 Gamification · Conditional: #12 AO SER (if buy-in)</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:100%;background:#A32D2D;"></div></div>
+          </td>
+          <td><span class="score high">26+ · ⚠ Highest load</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Georgie</span><br><span style="font-size:11px;color:#777;">EMEA</span></td>
+          <td>
+            <div class="owner-items">Firm: #8 GTKMF, #9 AO Expert Queries, #11 AO Value Enhancement · Combined: #39 Low Usage CTA · Discovery: #43 Upgraded Customers</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:73%;background:#2E6DA4;"></div></div>
+          </td>
+          <td><span class="score med">19</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Elise</span><br><span style="font-size:11px;color:#777;">CA/L</span></td>
+          <td>
+            <div class="owner-items">Firm: #23 QBO to MC Leadpass · VEP Blocked: Meet Now Live AO (H), Contact Expert Button (H — entry only)</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:54%;background:#27500A;"></div></div>
+          </td>
+          <td><span class="score ok">14</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Greg</span><br><span style="font-size:11px;color:#777;">CA/L</span></td>
+          <td>
+            <div class="owner-items">Combined: #41 CTA to Saves (design lead) · Q3 Carry: CHS Phase 2, CHS 1b BAU</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:50%;background:#633806;"></div></div>
+          </td>
+          <td><span class="score ok">13</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Pav</span><br><span style="font-size:11px;color:#777;">CA/L</span></td>
+          <td>
+            <div class="owner-items">Firm: #6 GTKM Intent-Based Messaging, #24 Builder Track Demand Gen</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:35%;background:#27500A;"></div></div>
+          </td>
+          <td><span class="score ok">9</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Loulou</span><br><span style="font-size:11px;color:#777;">APAC</span></td>
+          <td>
+            <div class="owner-items">Firm: #16 Non-Tier 1 Cancel Flow (with Daniel), #14 AU FTU (tracking) · Conditional: #15 Post-Cancel Outbound (if CS owns)</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:46%;background:#854F0B;"></div></div>
+          </td>
+          <td><span class="score ok">12</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Duncan</span><br><span style="font-size:11px;color:#777;">EMEA</span></td>
+          <td>
+            <div class="owner-items">Firm: #2 Incident-Triggered Conversion · Conditional: #3 AO Recently-Saved (if included)</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:20%;background:#2E6DA4;"></div></div>
+          </td>
+          <td><span class="score ok">3–6</span></td>
+        </tr>
+        <tr>
+          <td><span class="owner-name">Daniel</span><br><span style="font-size:11px;color:#777;">APAC</span></td>
+          <td>
+            <div class="owner-items">Co-driver: #16 Non-Tier 1 Cancel Flow (Loulou leads)</div>
+            <div class="load-bar-wrap"><div class="load-bar" style="width:12%;background:#854F0B;"></div></div>
+          </td>
+          <td><span class="score ok">5</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footnote">CS INTL · Q4 FY26 Roadmap Proposal · 23 April 2026</div>
+
+</div>
+</body>
+</html>
